@@ -13,6 +13,7 @@ set -euo pipefail
 RESOURCE_GROUP="rg-faas-workshop"
 LOCATION="eastus"
 ACR_NAME="faasworkshopacr$RANDOM"
+STORAGE_ACCOUNT_NAME="funcstore$RANDOM"
 ENV_NAME="aca-faas-env"
 APP_NAME="func-aca-demo"
 IMAGE_NAME="func-aca-demo:v1"
@@ -55,6 +56,20 @@ az containerapp env create \
   --location "$LOCATION"
 
 # ----------------------------
+# Create Storage Account (required by Azure Functions host)
+# ----------------------------
+az storage account create \
+  --name "$STORAGE_ACCOUNT_NAME" \
+  --resource-group "$RESOURCE_GROUP" \
+  --location "$LOCATION" \
+  --sku Standard_LRS
+
+STORAGE_CONNECTION_STRING=$(az storage account show-connection-string \
+  --name "$STORAGE_ACCOUNT_NAME" \
+  --resource-group "$RESOURCE_GROUP" \
+  -o tsv)
+
+# ----------------------------
 # Get ACR credentials
 # ----------------------------
 ACR_USERNAME=$(az acr credential show --name "$ACR_NAME" --query username -o tsv)
@@ -73,7 +88,10 @@ az containerapp create \
   --registry-server "$ACR_LOGIN_SERVER" \
   --registry-username "$ACR_USERNAME" \
   --registry-password "$ACR_PASSWORD" \
-  --env-vars FUNCTIONS_WORKER_RUNTIME=python AzureWebJobsStorage=""
+  --min-replicas 0 \
+  --max-replicas 10 \
+  --secrets "storage-conn=$STORAGE_CONNECTION_STRING" \
+  --env-vars FUNCTIONS_WORKER_RUNTIME=python AzureWebJobsStorage=secretref:storage-conn
 
 # ----------------------------
 # Show app URL

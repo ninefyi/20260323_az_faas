@@ -1,12 +1,11 @@
 {
   "name": "Azure Functions & Container Apps Workshop",
-  "image": "mcr.microsoft.com/devcontainers/python:3.11",
-  "features": {
-    "ghcr.io/devcontainers/features/azure-cli:1": {},
-    "ghcr.io/devcontainers/features/azure-functions-core-tools:1": {},
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
-    "ghcr.io/devcontainers/features/node:1": {}
+  "build": {
+    "dockerfile": "Dockerfile"
   },
+  "mounts": [
+    "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind"
+  ],
   "customizations": {
     "vscode": {
       "extensions": [
@@ -22,10 +21,10 @@
         "azureFunctions.projectLanguage": "Python",
         "azureFunctions.projectRuntime": "~4",
         "azureFunctions.pythonVenv": ".venv",
-        "python.defaultInterpreterPath": "${workspaceFolder}/demo/app/.venv/bin/python"
+        "python.defaultInterpreterPath": "/workspaces/20260323_az_faas/demo/app/.venv/bin/python"
       }
     }
   },
-  "postCreateCommand": "bash -c 'npm install -g @marp-team/marp-cli && cd demo/app && python -m venv .venv && .venv/bin/pip install -r requirements.txt'",
+  "postCreateCommand": "bash -c 'cd demo/app && python -m venv .venv && .venv/bin/pip install -r requirements.txt'",
   "remoteUser": "vscode"
 }

@@ -1,0 +1,10 @@
+.python_packages
+.venv
+__pycache__
+.vscode
+.git
+.gitignore
+.dockerignore
+local.settings.json
+*.pyc
+.env

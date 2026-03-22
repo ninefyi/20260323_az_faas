@@ -222,6 +222,7 @@ Install locally:
       local.settings.json
       requirements.txt
       Dockerfile
+      .dockerignore
 ```
 
 ---
