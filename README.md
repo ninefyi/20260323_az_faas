@@ -58,6 +58,3 @@ chmod +x demo/deploy.sh
 *   Learn why **Containers** are useful for functions.
 *   Master the **Azure Container Apps** scaling model (KEDA).
 *   Deploy a real-world API endpoint to the cloud.
-
----
-*Created for the FaaS Beginner Workshop.*
