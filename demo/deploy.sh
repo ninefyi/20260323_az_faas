@@ -10,13 +10,14 @@ set -euo pipefail
 # ----------------------------
 # Editable variables
 # ----------------------------
-RESOURCE_GROUP="rg-faas-workshop"
-LOCATION="eastus"
-ACR_NAME="faasworkshopacr$RANDOM"
-STORAGE_ACCOUNT_NAME="funcstore$RANDOM"
-ENV_NAME="aca-faas-env"
-APP_NAME="func-aca-demo"
-IMAGE_NAME="func-aca-demo:v1"
+export NAME="20260323"
+export RESOURCE_GROUP="rg-faas-workshop"
+export LOCATION="eastus"
+export ACR_NAME="faasworkshopacr$NAME"
+export STORAGE_ACCOUNT_NAME="funcstore$NAME"
+export ENV_NAME="aca-faas-env"
+export APP_NAME="func-aca-demo"
+export IMAGE_NAME="func-aca-demo:v1"
 
 # ----------------------------
 # Create resource group
@@ -35,7 +36,7 @@ az acr create \
   --admin-enabled true
 
 # Login to ACR
-az acr login --name "$ACR_NAME"
+az acr login --name "$ACR_NAME" --expose-token
 
 # Get ACR login server
 ACR_LOGIN_SERVER=$(az acr show --name "$ACR_NAME" --query loginServer -o tsv)
@@ -44,8 +45,10 @@ FULL_IMAGE_NAME="$ACR_LOGIN_SERVER/$IMAGE_NAME"
 # ----------------------------
 # Build and push Docker image
 # ----------------------------
-docker build -t "$FULL_IMAGE_NAME" ./app
-docker push "$FULL_IMAGE_NAME"
+az acr build \
+  --registry "$ACR_NAME" \
+  --image "$IMAGE_NAME" \
+  ./app
 
 # ----------------------------
 # Create Container Apps environment

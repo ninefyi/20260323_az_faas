@@ -7,11 +7,10 @@ size: 16:9
 ---
 
 # Function As A Service in Azure Container Apps
-## Beginner Workshop
-
-- Duration: 1 hour
-- Level: Beginner
-- Focus: Learn by building and deploying a real function
+- Piti Champeethong (Fyi)
+- Microsoft Certified Trainer (MCT)
+- LinkedIn: pitichampeethong
+- Github: ninefyi
 
 ---
 
@@ -364,13 +363,11 @@ Great for repeatable workshop runs.
 
 # Live Demo Flow (Timing)
 
-Suggested timing:
-
-- 5 min: explain project files
-- 8 min: run locally + test
-- 8 min: build and push image
-- 8 min: deploy to ACA
-- 4 min: test cloud endpoint
+- Explain project files
+- Run locally + test
+- Build and push image
+- Deploy to ACA
+- Test cloud endpoint
 
 ---
 
